@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>📊 [v2.4] 전 세그먼트 분할 시각화 마스터 리포트</title>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8fafc; --white: #ffffff; --primary: #1e4ed8; --sub: #93c5fd; --muted: #94a3b8; --gray: #e2e8f0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', sans-serif; }
+body { background: var(--bg); color: #1e293b; padding: 60px 0; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 30px; }
+.card { background: var(--white); border-radius: 32px; padding: 34px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.02); display: flex; flex-direction: column; gap: 24px; }
+
+.card-header { display: flex; align-items: center; gap: 20px; }
+.header-icon { width: 70px; height: 70px; background: #f0f7ff; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; }
+.header-title h2 { font-size: 1.6rem; font-weight: 900; color: #0f172a; margin-bottom: 4px; letter-spacing: -0.02em; }
+.header-title p { font-size: .9rem; color: var(--muted); font-weight: 500; }
+
+.target-box { background: #f8fbff; border: 1px solid #e2efff; border-radius: 20px; padding: 22px; }
+.target-row { display: flex; justify-content: space-between; align-items: center; margin: 8px 0; }
+.t-label { font-size: .85rem; font-weight: 700; }
+.t-label.main { color: var(--primary); }
+.t-label.sub { color: #64748b; }
+.t-val { font-size: .9rem; font-weight: 800; color: #1e293b; }
+
+.full-bar-wrap { height: 12px; background: #e2e8f0; border-radius: 4px; display: flex; overflow: hidden; margin: 12px 0; border: 1px solid #d1d5db; }
+.s-seg { height: 100%; border-right: 1px solid white; transition: transform 0.2s; }
+.s-seg.main-seg { background: var(--primary); z-index: 10; }
+.s-seg.sub-seg { background: var(--sub); z-index: 5; }
+.s-seg.bg-seg { background: #cbd5e1; }
+
+.info-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #e2e8f0; }
+.info-label { font-size: .95rem; font-weight: 700; color: #475569; }
+.info-value { font-size: 1rem; font-weight: 800; color: #1e293b; }
+
+.activation-section { margin-top: 10px; }
+.act-label { font-size: .9rem; font-weight: 800; color: #1e293b; margin-bottom: 12px; }
+.act-bar-bg { background: #f1f5f9; height: 10px; border-radius: 5px; overflow: hidden; }
+.act-bar { background: linear-gradient(90deg, #1d4ed8, #4f87ff); height: 100%; border-radius: 5px; }
+.act-pct { text-align: right; margin-top: 10px; font-size: 1.3rem; font-weight: 900; color: var(--primary); }
+.act-note { font-size: .7rem; color: var(--muted); text-align: right; margin-top: 4px; }
+
+.strategy-box { background: #f0fdf4; border-radius: 24px; padding: 20px; border: 1px solid #dcfce7; margin-top: auto; }
+.st-badge { display: inline-block; background: #bbf7d0; color: #166534; font-size: .7rem; font-weight: 900; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; }
+.strategy-box p { font-size: .92rem; line-height: 1.5; color: #14532d; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="card-grid">
+    
+        <div class="card">
+            <div class="card-header">
+                <div class="header-icon">📑</div>
+                <div class="header-title">
+                    <h2>CONTENT_MARKETING</h2>
+                    <p>584명 유입</p>
+                </div>
+            </div>
+            
+            <div class="target-box">
+                <div class="target-row">
+                    <span class="t-label main">Main Target (1순위)</span>
+                    <span class="t-val">30-34 (female) (18.5%)</span>
+                </div>
+                <!-- 100% 촘촘하게 쪼개진 바 -->
+                <div class="full-bar-wrap">
+                    <div class="s-seg bg-seg" style="flex: 0 0 auto;" title="20-24: 0%"></div><div class="s-seg bg-seg" style="flex: 10.6 0 auto;" title="25-29: 10.6%"></div><div class="s-seg main-seg" style="flex: 18.5 0 auto;" title="30-34: 18.5%"></div><div class="s-seg sub-seg" style="flex: 13.5 0 auto;" title="35-39: 13.5%"></div><div class="s-seg bg-seg" style="flex: 8.2 0 auto;" title="40-44: 8.2%"></div><div class="s-seg bg-seg" style="flex: 2.7 0 auto;" title="45+: 2.7%"></div>
+                </div>
+                <div class="target-row">
+                    <span class="t-label sub">Sub Target (2순위)</span>
+                    <span class="t-val">35-39 (female) (13.5%)</span>
+                </div>
+            </div>
+
+            <div class="info-item border-dashed">
+                <span class="info-label">선호 카테고리</span>
+                <span class="info-value">Grocery / Utilities</span>
+            </div>
+
+            <div class="activation-section">
+                <div class="act-label">실제 활성화율 (Real Activation Statistics)</div>
+                <div class="act-bar-bg"><div class="act-bar" style="width:29.62328767123288%"></div></div>
+                <div class="act-pct">29.6%</div>
+                <div class="act-note">※ 가입 후 핵심 가치(Aha Moment) 도달 비율</div>
+            </div>
+            
+            <div class="strategy-box">
+                <div class="st-badge">🛠 REAL-TIME GROWTH STRATEGY</div>
+                <p><b>핵심 전술</b>: content_marketing 유저 특성에 맞춘 인앱 기능 최적화 및 2개 등록 유도.</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="header-icon">📊</div>
+                <div class="header-title">
+                    <h2>GOOGLE_ADS</h2>
+                    <p>785명 유입</p>
+                </div>
+            </div>
+            
+            <div class="target-box">
+                <div class="target-row">
+                    <span class="t-label main">Main Target (1순위)</span>
+                    <span class="t-val">30-34 (female) (18.2%)</span>
+                </div>
+                <!-- 100% 촘촘하게 쪼개진 바 -->
+                <div class="full-bar-wrap">
+                    <div class="s-seg bg-seg" style="flex: 0 0 auto;" title="20-24: 0%"></div><div class="s-seg bg-seg" style="flex: 9.8 0 auto;" title="25-29: 9.8%"></div><div class="s-seg main-seg" style="flex: 18.2 0 auto;" title="30-34: 18.2%"></div><div class="s-seg sub-seg" style="flex: 14.9 0 auto;" title="35-39: 14.9%"></div><div class="s-seg bg-seg" style="flex: 6.8 0 auto;" title="40-44: 6.8%"></div><div class="s-seg bg-seg" style="flex: 3.8 0 auto;" title="45+: 3.8%"></div>
+                </div>
+                <div class="target-row">
+                    <span class="t-label sub">Sub Target (2순위)</span>
+                    <span class="t-val">35-39 (female) (14.9%)</span>
+                </div>
+            </div>
+
+            <div class="info-item border-dashed">
+                <span class="info-label">선호 카테고리</span>
+                <span class="info-value">Grocery / Utilities</span>
+            </div>
+
+            <div class="activation-section">
+                <div class="act-label">실제 활성화율 (Real Activation Statistics)</div>
+                <div class="act-bar-bg"><div class="act-bar" style="width:14.522292993630574%"></div></div>
+                <div class="act-pct">14.5%</div>
+                <div class="act-note">※ 가입 후 핵심 가치(Aha Moment) 도달 비율</div>
+            </div>
+            
+            <div class="strategy-box">
+                <div class="st-badge">🛠 REAL-TIME GROWTH STRATEGY</div>
+                <p><b>핵심 전술</b>: google_ads 유저 특성에 맞춘 인앱 기능 최적화 및 2개 등록 유도.</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="header-icon">🌱</div>
+                <div class="header-title">
+                    <h2>ORGANIC</h2>
+                    <p>1,114명 유입</p>
+                </div>
+            </div>
+            
+            <div class="target-box">
+                <div class="target-row">
+                    <span class="t-label main">Main Target (1순위)</span>
+                    <span class="t-val">30-34 (female) (16.2%)</span>
+                </div>
+                <!-- 100% 촘촘하게 쪼개진 바 -->
+                <div class="full-bar-wrap">
+                    <div class="s-seg bg-seg" style="flex: 0 0 auto;" title="20-24: 0%"></div><div class="s-seg bg-seg" style="flex: 9.6 0 auto;" title="25-29: 9.6%"></div><div class="s-seg main-seg" style="flex: 16.2 0 auto;" title="30-34: 16.2%"></div><div class="s-seg sub-seg" style="flex: 14.6 0 auto;" title="35-39: 14.6%"></div><div class="s-seg bg-seg" style="flex: 7.0 0 auto;" title="40-44: 7.0%"></div><div class="s-seg bg-seg" style="flex: 4.3 0 auto;" title="45+: 4.3%"></div>
+                </div>
+                <div class="target-row">
+                    <span class="t-label sub">Sub Target (2순위)</span>
+                    <span class="t-val">35-39 (female) (14.6%)</span>
+                </div>
+            </div>
+
+            <div class="info-item border-dashed">
+                <span class="info-label">선호 카테고리</span>
+                <span class="info-value">Grocery / Utilities</span>
+            </div>
+
+            <div class="activation-section">
+                <div class="act-label">실제 활성화율 (Real Activation Statistics)</div>
+                <div class="act-bar-bg"><div class="act-bar" style="width:40.21543985637343%"></div></div>
+                <div class="act-pct">40.2%</div>
+                <div class="act-note">※ 가입 후 핵심 가치(Aha Moment) 도달 비율</div>
+            </div>
+            
+            <div class="strategy-box">
+                <div class="st-badge">🛠 REAL-TIME GROWTH STRATEGY</div>
+                <p><b>핵심 전술</b>: organic 유저 특성에 맞춘 인앱 기능 최적화 및 2개 등록 유도.</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="header-icon">📸</div>
+                <div class="header-title">
+                    <h2>INSTAGRAM</h2>
+                    <p>856명 유입</p>
+                </div>
+            </div>
+            
+            <div class="target-box">
+                <div class="target-row">
+                    <span class="t-label main">Main Target (1순위)</span>
+                    <span class="t-val">30-34 (female) (15.9%)</span>
+                </div>
+                <!-- 100% 촘촘하게 쪼개진 바 -->
+                <div class="full-bar-wrap">
+                    <div class="s-seg bg-seg" style="flex: 0 0 auto;" title="20-24: 0%"></div><div class="s-seg bg-seg" style="flex: 10.5 0 auto;" title="25-29: 10.5%"></div><div class="s-seg main-seg" style="flex: 15.9 0 auto;" title="30-34: 15.9%"></div><div class="s-seg sub-seg" style="flex: 15.2 0 auto;" title="35-39: 15.2%"></div><div class="s-seg bg-seg" style="flex: 7.1 0 auto;" title="40-44: 7.1%"></div><div class="s-seg bg-seg" style="flex: 4.0 0 auto;" title="45+: 4.0%"></div>
+                </div>
+                <div class="target-row">
+                    <span class="t-label sub">Sub Target (2순위)</span>
+                    <span class="t-val">35-39 (female) (15.2%)</span>
+                </div>
+            </div>
+
+            <div class="info-item border-dashed">
+                <span class="info-label">선호 카테고리</span>
+                <span class="info-value">Grocery / Utilities</span>
+            </div>
+
+            <div class="activation-section">
+                <div class="act-label">실제 활성화율 (Real Activation Statistics)</div>
+                <div class="act-bar-bg"><div class="act-bar" style="width:20.210280373831775%"></div></div>
+                <div class="act-pct">20.2%</div>
+                <div class="act-note">※ 가입 후 핵심 가치(Aha Moment) 도달 비율</div>
+            </div>
+            
+            <div class="strategy-box">
+                <div class="st-badge">🛠 REAL-TIME GROWTH STRATEGY</div>
+                <p><b>핵심 전술</b>: instagram 유저 특성에 맞춘 인앱 기능 최적화 및 2개 등록 유도.</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="header-icon">💬</div>
+                <div class="header-title">
+                    <h2>KAKAO</h2>
+                    <p>681명 유입</p>
+                </div>
+            </div>
+            
+            <div class="target-box">
+                <div class="target-row">
+                    <span class="t-label main">Main Target (1순위)</span>
+                    <span class="t-val">30-34 (female) (16.2%)</span>
+                </div>
+                <!-- 100% 촘촘하게 쪼개진 바 -->
+                <div class="full-bar-wrap">
+                    <div class="s-seg bg-seg" style="flex: 0 0 auto;" title="20-24: 0%"></div><div class="s-seg bg-seg" style="flex: 11.7 0 auto;" title="25-29: 11.7%"></div><div class="s-seg main-seg" style="flex: 16.2 0 auto;" title="30-34: 16.2%"></div><div class="s-seg sub-seg" style="flex: 14.8 0 auto;" title="35-39: 14.8%"></div><div class="s-seg bg-seg" style="flex: 7.2 0 auto;" title="40-44: 7.2%"></div><div class="s-seg bg-seg" style="flex: 3.5 0 auto;" title="45+: 3.5%"></div>
+                </div>
+                <div class="target-row">
+                    <span class="t-label sub">Sub Target (2순위)</span>
+                    <span class="t-val">35-39 (female) (14.8%)</span>
+                </div>
+            </div>
+
+            <div class="info-item border-dashed">
+                <span class="info-label">선호 카테고리</span>
+                <span class="info-value">Grocery / Utilities</span>
+            </div>
+
+            <div class="activation-section">
+                <div class="act-label">실제 활성화율 (Real Activation Statistics)</div>
+                <div class="act-bar-bg"><div class="act-bar" style="width:27.165932452276063%"></div></div>
+                <div class="act-pct">27.2%</div>
+                <div class="act-note">※ 가입 후 핵심 가치(Aha Moment) 도달 비율</div>
+            </div>
+            
+            <div class="strategy-box">
+                <div class="st-badge">🛠 REAL-TIME GROWTH STRATEGY</div>
+                <p><b>핵심 전술</b>: kakao 유저 특성에 맞춘 인앱 기능 최적화 및 2개 등록 유도.</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="header-icon">💎</div>
+                <div class="header-title">
+                    <h2>REFERRAL</h2>
+                    <p>921명 유입</p>
+                </div>
+            </div>
+            
+            <div class="target-box">
+                <div class="target-row">
+                    <span class="t-label main">Main Target (1순위)</span>
+                    <span class="t-val">30-34 (female) (16.1%)</span>
+                </div>
+                <!-- 100% 촘촘하게 쪼개진 바 -->
+                <div class="full-bar-wrap">
+                    <div class="s-seg bg-seg" style="flex: 0 0 auto;" title="20-24: 0%"></div><div class="s-seg bg-seg" style="flex: 9.2 0 auto;" title="25-29: 9.2%"></div><div class="s-seg main-seg" style="flex: 16.1 0 auto;" title="30-34: 16.1%"></div><div class="s-seg sub-seg" style="flex: 12.7 0 auto;" title="35-39: 12.7%"></div><div class="s-seg bg-seg" style="flex: 7.2 0 auto;" title="40-44: 7.2%"></div><div class="s-seg bg-seg" style="flex: 4.5 0 auto;" title="45+: 4.5%"></div>
+                </div>
+                <div class="target-row">
+                    <span class="t-label sub">Sub Target (2순위)</span>
+                    <span class="t-val">35-39 (female) (12.7%)</span>
+                </div>
+            </div>
+
+            <div class="info-item border-dashed">
+                <span class="info-label">선호 카테고리</span>
+                <span class="info-value">Grocery / Utilities</span>
+            </div>
+
+            <div class="activation-section">
+                <div class="act-label">실제 활성화율 (Real Activation Statistics)</div>
+                <div class="act-bar-bg"><div class="act-bar" style="width:37.13355048859935%"></div></div>
+                <div class="act-pct">37.1%</div>
+                <div class="act-note">※ 가입 후 핵심 가치(Aha Moment) 도달 비율</div>
+            </div>
+            
+            <div class="strategy-box">
+                <div class="st-badge">🛠 REAL-TIME GROWTH STRATEGY</div>
+                <p><b>핵심 전술</b>: referral 유저 특성에 맞춘 인앱 기능 최적화 및 2개 등록 유도.</p>
+            </div>
+        </div>
+        
+  </div>
+</div>
+
+</body>
+</html>

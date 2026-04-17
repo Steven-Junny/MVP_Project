@@ -1,0 +1,99 @@
+# ===========================
+# Python
+# ===========================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# ===========================
+# Jupyter Notebook
+# ===========================
+
+# Checkpoint files
+.ipynb_checkpoints/
+
+# ===========================
+# IDE & Editor
+# ===========================
+
+# VS Code
+.vscode/
+
+# JetBrains (PyCharm, etc.)
+.idea/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# ===========================
+# OS generated files
+# ===========================
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ===========================
+# Data files (대용량 / 민감 데이터)
+# ===========================
+
+# Raw data files (원본 데이터)
+# *.csv
+# *.xlsx
+# *.xls
+# data/
+# raw_data/
+
+# Database
+*.db
+*.sqlite3
+
+# ===========================
+# Credentials & Secrets
+# ===========================
+
+.env
+.env.local
+*.pem
+*.key
+config.json
+secrets.json
+
+# ===========================
+# Logs & Temp
+# ===========================
+
+*.log
+tmp/
+temp/
+
+# ===========================
+# Miscellaneous
+# ===========================
+
+# Node modules (if any JS tools used)
+node_modules/
+package-lock.json

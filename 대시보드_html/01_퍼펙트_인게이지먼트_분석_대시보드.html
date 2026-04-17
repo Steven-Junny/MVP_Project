@@ -1,0 +1,185 @@
+
+    <!DOCTYPE html>
+    <html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>고급 인게이지먼트 & 런웨이 대시보드</title>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;800&display=swap" rel="stylesheet">
+        <style>
+            :root {
+                --bg: #090B10;
+                --surface: rgba(255, 255, 255, 0.04);
+                --glass-border: rgba(255, 255, 255, 0.08);
+                --primary: #00E676; 
+                --secondary: #00E5FF;
+                --accent: #FF3D00; 
+                --text: #F8FAFC;
+                --muted: #94A3B8;
+            }
+            * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Pretendard', sans-serif; }
+            body { background-color: var(--bg); color: var(--text); padding: 2rem 4rem; overflow-x: hidden; }
+            h1 { font-weight: 800; font-size: 2.2rem; margin-bottom: 0.5rem; }
+            .highlight { color: var(--secondary); }
+            .subtitle { color: var(--muted); font-size: 1.05rem; margin-bottom: 2rem; border-left: 3px solid var(--secondary); padding-left: 10px; }
+            
+            .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-bottom: 1.5rem; }
+            .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.2rem; margin-bottom: 1.5rem; }
+            .grid-large { display: grid; grid-template-columns: 2fr 1fr; gap: 1.2rem; margin-bottom: 1.5rem; }
+            
+            .card {
+                background: var(--surface);
+                backdrop-filter: blur(20px);
+                border: 1px solid var(--glass-border);
+                border-radius: 16px;
+                padding: 1.5rem;
+            }
+            .card h3 { font-size: 1.05rem; color: var(--muted); margin-bottom: 1rem; }
+            .metric { font-size: 2.5rem; font-weight: 800; color: white; display: flex; align-items: baseline; gap: 0.5rem; }
+            .metric span { font-size: 0.95rem; color: var(--muted); font-weight: 400; }
+            
+            .chart-wrapper { position: relative; height: 300px; width: 100%; }
+            .chart-wrapper.large { height: 400px; }
+            
+            .rule-box { background: rgba(0, 229, 255, 0.08); border-left: 4px solid var(--secondary); padding: 1.2rem; border-radius: 0 12px 12px 0; margin-bottom: 0.8rem; }
+            .rule-box h4 { color: var(--secondary); margin-bottom: 0.5rem; font-size: 1.05rem; }
+            .rule-box p { color: var(--text); line-height: 1.5; font-size: 0.95rem; opacity: 0.9; }
+            
+            .benchmark-box { margin-top: 15px; padding: 12px; background: rgba(255,255,255,0.05); border-radius: 8px; font-size: 0.85rem; color: var(--muted); border-left: 3px solid var(--primary); }
+        </style>
+    </head>
+    <body>
+        <h1>고도화된 런웨이 & <span class="highlight">인게이지먼트 대시보드</span></h1>
+        <p class="subtitle">수익 창출보다 유저의 '행동 형성(Engagement)'과 '생존(Runway)'을 중심으로 평가한 전략 리포트</p>
+        
+        <div class="grid-4">
+            <div class="card">
+                <h3>① 쿠폰 등록 개수 (Activation)</h3>
+                <div class="metric">4.9<span>개/인</span></div>
+            </div>
+            <div class="card">
+                <h3>② 쿠폰 사용 빈도 (Value)</h3>
+                <div class="metric">5.0<span>회/인</span></div>
+            </div>
+            <div class="card">
+                <h3>③ 실제 쿠폰 사용 여부 (Conversion)</h3>
+                <div class="metric">63.4<span>% 달성</span></div>
+            </div>
+            <div class="card">
+                <h3>④ 평균 재방문 수 (Stickiness)</h3>
+                <div class="metric">18.2<span>세션/인</span></div>
+            </div>
+        </div>
+
+        <div class="grid-large">
+            <div class="card">
+                <h3>채널 타겟팅 산포도: 트래픽 획득 비용(CAC) 대비 행동 가치(Engagement) 측정</h3>
+                <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 10px;">
+                    ※ 본 산포도는 LTV/CAC의 수익성 비율 분석이 아님. 유료 채널 지속 여부 및 생존(Runway) 관리를 위한 필터링 도구임.
+                </p>
+                <div class="chart-wrapper large">
+                    <canvas id="cacChart"></canvas>
+                </div>
+            </div>
+            <div class="card" style="display: flex; flex-direction: column; justify-content: start;">
+                <h3>🚨 Paid Marketing 판단 기준 (Trigger) & 핵심 전략</h3>
+                <div class="rule-box" style="border-left-color: var(--primary); background: rgba(0,230,118,0.05);">
+                    <h4 style="color:var(--primary);">조건 1. D30 리텐션 확보</h4>
+                    <p>현재 페이드 채널 확장을 보류하고, 유기적 트래픽의 <b>D30 유지율 30% 이상 확보</b>를 1차 목표로 합니다.</p>
+                </div>
+                <div class="rule-box">
+                    <h4>조건 2. 핵심 Engagement 도달</h4>
+                    <p>유저 1인당 평균 <b>쿠폰 1회 이상 실제 사용</b> 구조가 검증된 세그먼트에 한하여 유료 광고 구좌를 엽니다.</p>
+                </div>
+                <div class="rule-box" style="border-left-color: var(--accent); background: rgba(255,61,0,0.05);">
+                    <h4 style="color:var(--accent);">조건 3. 런웨이 생존 경고</h4>
+                    <p>구글 Ads, 인스타 등 고비용 채널은 행동성(등록/사용) 마저 가장 낮습니다. 해당 조건이 맞기 전까지 무리한 확장을 금지합니다.</p>
+                </div>
+                <div class="rule-box" style="border-left-color: #00E5FF; background: rgba(0, 229, 255, 0.05);">
+                    <h4 style="color:#00E5FF;">💡 핵심 액션: Referral 활성화 방안 우선 검토</h4>
+                    <p>좌측 산포도를 통해 Referral 채널이 <b>CAC 0원</b>임에도 가장 높은 행동 지표를 보임을 확인했습니다. 광고 집행 전, 기존 지인 추천 구조를 가속하는 공유 이벤트를 우선 기획해야 합니다.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="grid-3">
+            <div class="card">
+                <h3>D1 ~ D30 핵심 리텐션 추이</h3>
+                <div class="chart-wrapper">
+                    <canvas id="retentionChart"></canvas>
+                </div>
+                <div class="benchmark-box">
+                    💡 <b>벤치마크 지표</b>: 일반적으로 모바일 앱의 <b>D1 평균 잔존율은 25~40%</b>입니다. 현 데이터의 D1(46.0%)은 초기 사용자 경험(UX)이 매우 긍정적임을 시사합니다.
+                </div>
+            </div>
+            <div class="card" style="grid-column: span 2;">
+                <h3>푸시 알림(D-Day) 발송 타이밍 별 쿠폰 소진 전환율</h3>
+                <div class="chart-wrapper">
+                    <canvas id="pushChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            Chart.defaults.color = '#94A3B8';
+            Chart.defaults.font.family = 'Pretendard';
+            
+            // 1. Scatter Chart
+            const scatterData = [{"x": 6369, "y": 0.96, "r": 31, "channel": "Google Ads", "volume": 785}, {"x": 3505, "y": 1.6, "r": 34, "channel": "Instagram", "volume": 856}, {"x": 2937, "y": 2.22, "r": 27, "channel": "Kakao", "volume": 681}, {"x": 1712, "y": 2.44, "r": 23, "channel": "Content Mktg", "volume": 584}, {"x": 449, "y": 3.89, "r": 44, "channel": "Organic", "volume": 1114}, {"x": 0, "y": 3.31, "r": 36, "channel": "Referral", "volume": 921}];
+            const ctxScatter = document.getElementById('cacChart').getContext('2d');
+            new Chart(ctxScatter, {
+                type: 'bubble',
+                data: {
+                    datasets: scatterData.map((d, i) => ({
+                        label: d.channel + ' (' + d.volume + '명)',
+                        data: [{x: d.x, y: d.y, r: d.r}],
+                        backgroundColor: (d.channel === 'Google Ads' || d.channel === 'Instagram') ? 'rgba(255, 61, 0, 0.5)' : 'rgba(0, 230, 118, 0.5)',
+                        borderColor: (d.channel === 'Google Ads' || d.channel === 'Instagram') ? 'rgba(255, 61, 0, 1)' : 'rgba(0, 230, 118, 1)',
+                        borderWidth: 2
+                    }))
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    scales: {
+                        x: { title: { display: true, text: '획득 비용 (CAC) 👉 낮을수록 런웨이 유지' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                        y: { title: { display: true, text: '평균 행동 지표 (쿠폰 등록 수)' }, beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' } }
+                    }
+                }
+            });
+
+            // 2. Retention Line Chart
+            const ctxRet = document.getElementById('retentionChart').getContext('2d');
+            new Chart(ctxRet, {
+                type: 'line',
+                data: {
+                    labels: ["D0(\uac00\uc785)", "D1(\uc775\uc77c)", "D7(1\uc8fc)", "D14(2\uc8fc)", "D30(1\ub2ec)"],
+                    datasets: [{
+                        label: '잔존율(%)',
+                        data: [100.0, 46.0, 28.6, 20.7, 12.5],
+                        borderColor: '#00E5FF', backgroundColor: 'rgba(0, 229, 255, 0.1)',
+                        borderWidth: 3, fill: true, tension: 0.3, pointRadius: 5, pointBackgroundColor: '#090B10'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100 } } }
+            });
+
+            // 3. Push Notification Chart
+            const ctxPush = document.getElementById('pushChart').getContext('2d');
+            new Chart(ctxPush, {
+                type: 'bar',
+                data: {
+                    labels: ["D-30", "D-7", "D-3", "D-1", "D-Day"],
+                    datasets: [{
+                        label: '알림 후 실제 소진 전환율(%)',
+                        data: [0.0, 0.9, 7.1, 9.9, 14.7],
+                        backgroundColor: ["rgba(0, 230, 118, 0.4)", "rgba(0, 230, 118, 0.4)", "rgba(0, 230, 118, 0.4)", "rgba(0, 230, 118, 0.4)", "rgba(255, 61, 0, 0.8)"],
+                        borderRadius: 6
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+            });
+        </script>
+    </body>
+    </html>
+    
